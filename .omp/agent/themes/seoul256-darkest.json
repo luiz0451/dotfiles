@@ -83,6 +83,7 @@
 
 		"bashMode": "cyan",
 		"pythonMode": "yellow",
+		"btwMode": "orange",
 
 		"statusLineBg": "bg",
 		"statusLineSep": "line",
