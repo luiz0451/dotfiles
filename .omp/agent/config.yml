@@ -26,7 +26,7 @@ statusLine:
   showHookStatus: false
 theme:
   dark: seoul256-darkest
-  light: seoul256-darkest
+  light: seoul256-light
 modelRoles:
   default: anthropic/claude-opus-5-5:medium
   smol: anthropic/claude-haiku-5-5:medium

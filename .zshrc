@@ -165,12 +165,28 @@ up() {
   print -P '\n%F{green}everything up to date%f'
 }
 
+# light/dark: what tmux learned from the terminal, else the macOS appearance.
+_appearance() {
+  local theme
+  if [[ -n $TMUX ]]; then theme=$(tmux display -p '#{client_theme}')
+  elif [[ $OSTYPE == darwin* ]]; then
+    [[ $(defaults read -g AppleInterfaceStyle 2>/dev/null) == Dark ]] && theme=dark || theme=light
+  fi
+  print -r -- ${theme:-dark}
+}
+
+# fzf has no automatic light/dark: pick its scheme before each prompt.
+_fzf_theme() { export FZF_DEFAULT_OPTS="--color=$(_appearance)" }
+add-zsh-hook precmd _fzf_theme
+
 # Tint the background while an interactive SSH session is open
 # (per pane inside tmux, which would otherwise swallow the OSC 11).
 ssh() {
   if [[ -t 1 ]]; then
-    if [[ -n $TMUX ]]; then tmux select-pane -P 'bg=#333233'
-    else printf '\e]11;#333233\a'; fi
+    local tint='#333233'
+    [[ $(_appearance) == light ]] && tint='#d1d0d1'
+    if [[ -n $TMUX ]]; then tmux select-pane -P "bg=$tint"
+    else printf '\e]11;%s\a' $tint; fi
   fi
   command ssh "$@"
   local ret=$?
