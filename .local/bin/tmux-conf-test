@@ -7,14 +7,26 @@
 # Uso: tmux-conf-test [config]   (padrao: ~/.tmux.conf)
 set -u
 
-conf=${1:-$HOME/.tmux.conf}
+src=${1:-$HOME/.tmux.conf}
+# Copia sem tmux-continuum: o servidor de teste nao restaura as sessoes salvas
+# nem grava por cima dos saves reais.
+conf=$(mktemp)
+sed -e "s/@continuum-restore 'on'/@continuum-restore 'off'/" \
+  -e "s/@continuum-save-interval '[0-9]*'/@continuum-save-interval '0'/" "$src" >"$conf"
 outer=(tmux -L "conf-test-outer-$$" -f /dev/null)
 inner=(tmux -L "conf-test-inner-$$")
 fails=0
 
+# Paleta seoul256 escura (o cliente de teste nao informa tema claro).
+orange=$'\e[38;2;225;153;114m'
+dim=$'\e[38;2;138;138;138m'
+red=$'\e[38;2;225;120;153m'
+status_bg=$'\e[48;2;23;23;23m'
+
 cleanup() {
   "${inner[@]}" kill-server 2>/dev/null
   "${outer[@]}" kill-server 2>/dev/null
+  rm -f "$conf"
 }
 trap cleanup EXIT
 
@@ -50,7 +62,7 @@ else
   fail 'prompt esconde janelas e blocos' "$line"
 fi
 sgr=$(bar_sgr)
-if [[ $sgr != *$'\e[33m'* && $sgr != *$'\e[93m'* && $sgr != *$'\e[1m'* ]]; then
+if [[ $sgr != *"$status_bg"* && $sgr != *"$dim"* && $sgr != *$'\e[1m'* ]]; then
   ok 'prompt usa so message-style (sem cores da barra)'
 else
   fail 'prompt usa so message-style (sem cores da barra)' "$sgr"
@@ -85,11 +97,11 @@ else
   fail 'cor de @main nao muda ao trocar de janela' "janela 1: $s1 / janela 2: $s2"
 fi
 
-# 5. Janela atual destacada (brightred bold), a outra no estilo normal.
+# 5. Janela atual destacada (laranja bold), a outra no estilo normal (dim).
 sgr=$(bar_sgr)
 cur=$(sgr_before "$sgr" ' 2:two')
 other=$(sgr_before "$sgr" ' 1:one')
-if [[ $cur == *$'\e[91m'* && $cur == *$'\e[1m'* && $other != *$'\e[91m'* ]]; then
+if [[ $cur == *"$orange"* && $cur == *$'\e[1m'* && $other == *"$dim" && $other != *"$orange"* ]]; then
   ok 'janela atual em destaque'
 else
   fail 'janela atual em destaque' "atual: $cur / outra: $other"
@@ -103,7 +115,7 @@ sleep 0.6
 sgr=$(bar_sgr)
 amp=$(sgr_before "$sgr" '&')
 name=${sgr#*&}
-if [[ $amp == *$'\e[31m' && $name == $'\e[93m3:job'* ]]; then
+if [[ $amp == *"$red" && $name == "$dim"'3:job'* ]]; then
   ok 'janela @bg morta: & vermelho, nome no estilo da janela'
 else
   fail 'janela @bg morta: & vermelho, nome no estilo da janela' "$sgr"
