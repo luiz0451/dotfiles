@@ -1,15 +1,15 @@
 vim.g.mapleader = " "
 
 vim.pack.add({
-    { src = "https://github.com/nvim-lua/plenary.nvim", name = "plenary" },
-    { src = "https://github.com/kdheepak/lazygit.nvim", name = "lazygit" },
-    { src = "https://github.com/sindrets/diffview.nvim", name = "diffview" },
-    { src = "https://github.com/echasnovski/mini.nvim", name = "mini" },
-    { src = "https://github.com/neovim/nvim-lspconfig", name = "nvim-lspconfig" },
+    { src = "https://github.com/nvim-lua/plenary.nvim",           name = "plenary" },
+    { src = "https://github.com/kdheepak/lazygit.nvim",           name = "lazygit" },
+    { src = "https://github.com/sindrets/diffview.nvim",          name = "diffview" },
+    { src = "https://github.com/echasnovski/mini.nvim",           name = "mini" },
+    { src = "https://github.com/neovim/nvim-lspconfig",           name = "nvim-lspconfig" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", name = "nvim-treesitter" },
-    { src = "https://github.com/stevearc/conform.nvim", name = "conform" },
-    { src = "https://github.com/mfussenegger/nvim-lint", name = "nvim-lint" },
-    { src = "https://github.com/3rd/image.nvim", name = "image" },
+    { src = "https://github.com/stevearc/conform.nvim",           name = "conform" },
+    { src = "https://github.com/mfussenegger/nvim-lint",          name = "nvim-lint" },
+    { src = "https://github.com/3rd/image.nvim",                  name = "image" },
 }, { confirm = false })
 
 -- Colors come from the terminal's 16 ANSI colors (iterm2-dark), so Neovim
@@ -215,6 +215,9 @@ require("mini.extra").setup()
 vim.g.treesitter_parsers = {
     "bash",
     "css",
+    "eex",
+    "elixir",
+    "heex",
     "html",
     "javascript",
     "json",
@@ -228,6 +231,7 @@ vim.g.treesitter_parsers = {
     "toml",
     "tsx",
     "typescript",
+    "typst",
     "vim",
     "vimdoc",
     "yaml",
@@ -271,6 +275,7 @@ local servers = {
     ruff = "ruff",
     rust_analyzer = "rust-analyzer",
     zls = "zls",
+    elixirls = "elixir-ls",
 }
 for server, binary in pairs(servers) do
     if vim.fn.executable(binary) == 1 then
@@ -356,7 +361,11 @@ end, { desc = "Lint current buffer" })
 
 -- Markdown --------------------------------------------------------------------
 
-require("image").setup()
+-- Hide images while this Neovim is out of focus or under a float.
+require("image").setup({
+    editor_only_render_when_focused = true,
+    window_overlap_clear_enabled = true,
+})
 vim.g.markdown_folding = 1
 
 -- Add Portuguese only when its dictionary exists; otherwise Neovim prompts to
@@ -498,10 +507,10 @@ clue.setup({
         { mode = { "n", "x" }, keys = "s" },
     },
     clues = {
-        { mode = "n", keys = "<Leader>b", desc = "+Buffers" },
-        { mode = "n", keys = "<Leader>d", desc = "+Diagnostics" },
+        { mode = "n",          keys = "<Leader>b", desc = "+Buffers" },
+        { mode = "n",          keys = "<Leader>d", desc = "+Diagnostics" },
         { mode = { "n", "x" }, keys = "<Leader>f", desc = "+Find" },
-        { mode = "n", keys = "<Leader>g", desc = "+Git" },
+        { mode = "n",          keys = "<Leader>g", desc = "+Git" },
     },
 })
 -- The initial buffer enters its window before this module is loaded.
