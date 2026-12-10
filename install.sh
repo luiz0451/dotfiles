@@ -90,8 +90,6 @@ brew "prettier"
 brew "hadolint"
 brew "markdownlint-cli2"
 brew "yamllint"
-# Maple Mono: the monospaced font in Zed and Rex
-cask "font-maple-mono"
 EOF
   "$BREW" bundle --no-upgrade --file="$brewfile" </dev/null
   rm -f -- "$brewfile"
