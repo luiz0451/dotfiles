@@ -22,8 +22,8 @@ statusLine:
     - context_pct
   showHookStatus: false
 theme:
-  dark: iterm2-dark
-  light: iterm2-dark
+  dark: black
+  light: black
 modelRoles:
   default: anthropic/claude-opus-5-5:medium
   smol: anthropic/claude-haiku-5-5:medium

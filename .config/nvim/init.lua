@@ -12,7 +12,7 @@ vim.pack.add({
     { src = "https://github.com/3rd/image.nvim",                  name = "image" },
 }, { confirm = false })
 
--- Colors come from the terminal's 16 ANSI colors (iterm2-dark), so Neovim
+-- Colors come from the terminal's 16 ANSI colors (black), so Neovim
 -- matches Rex, Zed and omp without a colorscheme of its own.
 vim.o.termguicolors = false
 

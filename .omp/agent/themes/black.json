@@ -1,27 +1,27 @@
 {
-	"name": "iterm2-dark",
+	"name": "black",
 	"vars": {
 		"bg": "#000000",
-		"bg1": "#0a0a0a",
-		"bg2": "#333333",
-		"bg3": "#222222",
-		"line": "#333333",
-		"fg": "#bbbbbb",
-		"mute": "#888888",
-		"dim": "#666666",
-		"green": "#40d440",
-		"green2": "#339933",
-		"blue": "#5555ff",
-		"blue2": "#4040d4",
-		"cyan": "#40d4d4",
-		"teal": "#55ffff",
-		"orange": "#d4d440",
-		"yellow": "#ffff55",
-		"pink": "#ff5555",
-		"red": "#d44040",
-		"mauve": "#ff55ff",
-		"tan": "#cccccc",
-		"num": "#d440d4"
+		"bg1": "#0d0d0d",
+		"bg2": "#1c1c1c",
+		"bg3": "#1f1f1f",
+		"line": "#2e2e2e",
+		"fg": "#c8c8c8",
+		"mute": "#8a8a8a",
+		"dim": "#7a7a7a",
+		"green": "#4fc75a",
+		"green2": "#7a7a7a",
+		"blue": "#6c8cff",
+		"blue2": "#94adff",
+		"cyan": "#43c6c6",
+		"teal": "#7ae0e0",
+		"orange": "#6c8cff",
+		"yellow": "#d6c14a",
+		"pink": "#e05561",
+		"red": "#e05561",
+		"mauve": "#c678dd",
+		"tan": "#d0d0d0",
+		"num": "#d6c14a"
 	},
 	"colors": {
 		"accent": "orange",
@@ -103,12 +103,12 @@
 	"export": {
 		"pageBg": "#000000",
 		"cardBg": "#0a0a0a",
-		"infoBg": "#333333"
+		"infoBg": "#1c1c1c"
 	},
 	"terminal": {
 		"ansi": [
-			"#000000", "#d44040", "#40d440", "#d4d440", "#4040d4", "#d440d4", "#40d4d4", "#cccccc",
-			"#666666", "#ff5555", "#55ff55", "#ffff55", "#5555ff", "#ff55ff", "#55ffff", "#ffffff"
+			"#000000", "#e05561", "#4fc75a", "#d6c14a", "#6c8cff", "#c678dd", "#43c6c6", "#d0d0d0",
+			"#7a7a7a", "#ff7070", "#7ee787", "#f0dc6a", "#94adff", "#e09cf0", "#7ae0e0", "#ffffff"
 		]
 	}
 }

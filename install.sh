@@ -94,6 +94,10 @@ EOF
   "$BREW" bundle --no-upgrade --file="$brewfile" </dev/null
   rm -f -- "$brewfile"
 
+  # SF Mono (Zed, Rex) ships inside Terminal.app; copy it where other apps see it.
+  mkdir -p "$HOME/Library/Fonts"
+  cp -n /System/Applications/Utilities/Terminal.app/Contents/Resources/Fonts/SF-Mono-*.otf "$HOME/Library/Fonts/"
+
 }
 
 # True when $target already has exactly the content the repo has at HEAD.
