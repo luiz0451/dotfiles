@@ -61,7 +61,7 @@ for _k in '^[[A' '^[OA'; do bindkey $_k history-substring-search-up; done
 for _k in '^[[B' '^[OB'; do bindkey $_k history-substring-search-down; done
 unset _k
 
-# 7. Prompt: user@host over SSH, folder, git branch with * (unstaged) and + (staged).
+# 7. Prompt: user@host over SSH or on Linux, folder, git branch with * (unstaged) and + (staged).
 autoload -Uz vcs_info
 zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:*' check-for-changes true
@@ -73,7 +73,7 @@ precmd_functions+=(vcs_info)
 setopt PROMPT_SUBST
 PROMPT='%F{12}%~%f${vcs_info_msg_0_}
 %(?.%F{13}.%F{9})>%f '
-[[ -n $SSH_CONNECTION ]] && PROMPT="%F{8}%n@%m%f $PROMPT"
+[[ -n $SSH_CONNECTION || $OSTYPE == linux* ]] && PROMPT="%F{8}%n@%m%f $PROMPT"
 
 # 8. Command feedback (highlighting must load last). Homebrew on macOS,
 # /usr/share on Debian.
