@@ -27,7 +27,7 @@ vim.keymap.set("n", "gO", vim.lsp.buf.document_symbol, { desc = "Document symbol
 vim.keymap.del({ "n", "x" }, "gp")
 
 -- Only options that differ from Neovim and mini.basics defaults.
-vim.o.title = true -- expose the file name as the terminal window title (outside tmux)
+vim.o.title = true -- expose the file name as the terminal window title
 vim.o.titlestring = "%t"
 vim.o.relativenumber = true
 vim.o.scrolloff = 8
@@ -38,7 +38,7 @@ vim.o.softtabstop = 4
 vim.o.expandtab = true
 vim.o.clipboard = "unnamedplus"
 -- Over SSH there is no system clipboard: yank goes to the local one via OSC 52
--- (through both tmuxes to Ghostty). Paste reads Neovim's own register, since
+-- (Rex passes it to the Mac). Paste reads Neovim's own register, since
 -- terminals answer OSC 52 reads slowly or not at all; paste from the Mac with Cmd+V.
 if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
     local osc52 = require("vim.ui.clipboard.osc52")
@@ -162,20 +162,6 @@ require("mini.diff").setup()
 require("diffview").setup({
     icons = { folder_closed = "+", folder_open = "-" },
     signs = { fold_closed = "+", fold_open = "-", done = "x" },
-})
-
--- The lazygit float opens and then settles to its final size inside tmux,
--- leaving stale cells from earlier frames. Repaint once it has settled.
-vim.api.nvim_create_autocmd({ "TermEnter", "WinResized", "VimResized" }, {
-    group = vim.api.nvim_create_augroup("lazygit_redraw", { clear = true }),
-    callback = function(args)
-        if vim.bo[args.buf].filetype ~= "lazygit" and vim.bo.filetype ~= "lazygit" then
-            return
-        end
-        vim.defer_fn(function()
-            vim.cmd("redraw!")
-        end, 50)
-    end,
 })
 
 -- Pickers ---------------------------------------------------------------------
