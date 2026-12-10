@@ -92,6 +92,7 @@ alias lt='eza --tree --level=2'
 alias cat='bat -pp'                         # plain + no pager: like cat, with colours on a tty
 alias vim='nvim'
 alias lg='lazygit'
+alias dots='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'   # the bare dotfiles repo
 alias ompr='omp --resume'
 
 # List the new directory after every cd, `..` or y (interactive shells only: this is ~/.zshrc).
