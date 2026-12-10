@@ -12,9 +12,10 @@ vim.pack.add({
     { src = "https://github.com/3rd/image.nvim",                  name = "image" },
 }, { confirm = false })
 
--- Colors come from the terminal's 16 ANSI colors (black), so Neovim
--- matches Rex, Zed and omp without a colorscheme of its own.
-vim.o.termguicolors = false
+-- iTerm2's default colors (colors/iterm2.lua), light or dark with 'background',
+-- the same palette as Zed and Rex.
+vim.o.termguicolors = true
+vim.cmd.colorscheme("iterm2")
 
 -- Options ---------------------------------------------------------------------
 
