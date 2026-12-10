@@ -13,7 +13,7 @@ export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always {}'"
 
 # 2. Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""                                # prompt is set in section 7
+ZSH_THEME="robbyrussell"                    # Oh My Zsh default: ➜  folder git:(branch) ✗
 zstyle ':omz:update' mode disabled          # update by hand: omz update
 ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-$ZSH_VERSION"
 [[ -d ${ZSH_COMPDUMP:h} ]] || mkdir -p ${ZSH_COMPDUMP:h}
@@ -61,21 +61,7 @@ for _k in '^[[A' '^[OA'; do bindkey $_k history-substring-search-up; done
 for _k in '^[[B' '^[OB'; do bindkey $_k history-substring-search-down; done
 unset _k
 
-# 7. Prompt: user@host over SSH or on Linux, folder, git branch with * (unstaged) and + (staged).
-autoload -Uz vcs_info
-zstyle ':vcs_info:*' enable git
-zstyle ':vcs_info:*' check-for-changes true
-zstyle ':vcs_info:*' unstagedstr '*'
-zstyle ':vcs_info:*' stagedstr '+'
-zstyle ':vcs_info:git:*' formats ' %F{8}%b%f%F{13}%u%c%f'
-zstyle ':vcs_info:git:*' actionformats ' %F{8}%b (%a)%f%F{13}%u%c%f'
-precmd_functions+=(vcs_info)
-setopt PROMPT_SUBST
-PROMPT='%F{12}%~%f${vcs_info_msg_0_}
-%(?.%F{13}.%F{9})>%f '
-[[ -n $SSH_CONNECTION || $OSTYPE == linux* ]] && PROMPT="%F{8}%n@%m%f $PROMPT"
-
-# 8. Command feedback (highlighting must load last). Homebrew on macOS,
+# 7. Command feedback (highlighting must load last). Homebrew on macOS,
 # /usr/share on Debian.
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 for _p in zsh-autosuggestions/zsh-autosuggestions.zsh zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
@@ -85,7 +71,7 @@ for _p in zsh-autosuggestions/zsh-autosuggestions.zsh zsh-syntax-highlighting/zs
 done
 unset _p _d
 
-# 9. Aliases
+# 8. Aliases
 alias ls='eza'
 alias ll='eza -lah --git'
 alias la='eza -a'
