@@ -143,8 +143,8 @@ up() {
   print -P '\n%F{green}everything up to date%f'
 }
 
-# fzf uses its dark scheme: the theme is fixed (black everywhere).
-export FZF_DEFAULT_OPTS='--color=dark'
+# fzf uses the terminal's 16 colors, so it follows the light and dark themes.
+export FZF_DEFAULT_OPTS='--color=16'
 
 # Tint the background while an interactive SSH session is open.
 ssh() {

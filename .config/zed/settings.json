@@ -5,7 +5,11 @@
   "ui_font_family": ".SystemUIFont",
   "buffer_font_size": 15,
   "buffer_font_family": "Monaco",
-  "theme": "iTerm2 Dark",
+  "theme": {
+    "mode": "system",
+    "light": "iTerm2 Light",
+    "dark": "iTerm2 Dark"
+  },
   "autosave": "on_focus_change",
   "load_direnv": "shell_hook",
   "terminal": {
