@@ -1,0 +1,263 @@
+-- iterm2: iTerm2's default colors, dark ("Dark Background" preset) and light
+-- (Default profile in light mode). Same palette as Zed's iTerm2 Dark/Light
+-- (~/.config/zed/themes/iterm2.json) and Rex's iterm2-dark/iterm2-light.
+-- Picks the variant from 'background', which Neovim sets from the terminal.
+
+local palettes = {
+    dark = {
+        bg = "#000000", fg = "#bbbbbb", bold = "#ffffff", muted = "#888888", faint = "#555555",
+        line = "#222222", line2 = "#333333", hover = "#111111", active = "#1a1a1a",
+        sel = "#b5d5ff", sel_fg = "#000000", visual = "#1f2b3d", cursor = "#bbbbbb",
+        red = "#ff5555", green = "#00bb00", yellow = "#bbbb00", blue = "#5555ff",
+        magenta = "#ff55ff", cyan = "#00bbbb", attr = "#ffff55", deleted = "#bb0000", link = "#5555ff",
+        ansi = { "#000000", "#bb0000", "#00bb00", "#bbbb00", "#0000bb", "#bb00bb", "#00bbbb", "#bbbbbb",
+                 "#555555", "#ff5555", "#55ff55", "#ffff55", "#5555ff", "#ff55ff", "#55ffff", "#ffffff" },
+    },
+    light = {
+        bg = "#fafafa", fg = "#101010", bold = "#000000", muted = "#686868", faint = "#a0a0a0",
+        line = "#e0e0e0", line2 = "#cccccc", hover = "#f0f0f0", active = "#e6e6e6",
+        sel = "#b3d7ff", sel_fg = "#000000", visual = "#b3d7ff", cursor = "#000000",
+        -- iTerm2's green, yellow and cyan are unreadable on white: darker ones for text.
+        red = "#b43c2a", green = "#008a00", yellow = "#8a7f00", blue = "#2744c7",
+        magenta = "#c040be", cyan = "#00868a", attr = "#8a7f00", deleted = "#b43c2a", link = "#328eee",
+        ansi = { "#14191e", "#b43c2a", "#00c200", "#c7c400", "#2744c7", "#c040be", "#00c5c7", "#c7c7c7",
+                 "#686868", "#dd7975", "#58e790", "#ece100", "#a7abf2", "#e17ee1", "#60fdff", "#ffffff" },
+    },
+}
+
+vim.cmd("highlight clear")
+vim.g.colors_name = "iterm2"
+local light = vim.o.background == "light"
+local c = palettes[light and "light" or "dark"]
+
+for i, color in ipairs(c.ansi) do
+    vim.g["terminal_color_" .. (i - 1)] = color
+end
+
+-- Diff backgrounds: the accent at low strength over the background.
+local function blend(hex, alpha)
+    local function ch(h, i) return tonumber(h:sub(i, i + 1), 16) end
+    local out = "#"
+    for _, i in ipairs({ 2, 4, 6 }) do
+        out = out .. string.format("%02x", math.floor(ch(hex, i) * alpha + ch(c.bg, i) * (1 - alpha) + 0.5))
+    end
+    return out
+end
+
+local groups = {
+    -- Editor
+    Normal = { fg = c.fg, bg = c.bg },
+    NormalNC = { link = "Normal" },
+    NormalFloat = { fg = c.fg, bg = c.hover },
+    FloatBorder = { fg = c.line2, bg = c.hover },
+    FloatTitle = { fg = c.bold, bg = c.hover, bold = true },
+    Cursor = { fg = c.bg, bg = c.cursor },
+    CursorLine = { bg = c.hover },
+    CursorColumn = { link = "CursorLine" },
+    ColorColumn = { bg = c.hover },
+    CursorLineNr = { fg = c.bold, bold = true },
+    LineNr = { fg = c.faint },
+    SignColumn = { bg = c.bg },
+    FoldColumn = { fg = c.faint },
+    Folded = { fg = c.muted, bg = c.hover },
+    VertSplit = { fg = c.line },
+    WinSeparator = { fg = c.line },
+    Visual = { bg = c.visual },
+    VisualNOS = { link = "Visual" },
+    Search = { fg = c.sel_fg, bg = c.sel },
+    IncSearch = { fg = c.bg, bg = c.yellow },
+    CurSearch = { link = "IncSearch" },
+    Substitute = { link = "IncSearch" },
+    MatchParen = { fg = c.bold, bg = c.line2, bold = true },
+    NonText = { fg = c.line2 },
+    Whitespace = { fg = c.line2 },
+    SpecialKey = { fg = c.line2 },
+    EndOfBuffer = { fg = c.bg },
+    Directory = { fg = c.blue },
+    Title = { fg = c.bold, bold = true },
+    Conceal = { fg = c.muted },
+    QuickFixLine = { link = "Visual" },
+    -- Menus, status, tabs
+    Pmenu = { fg = c.fg, bg = c.hover },
+    PmenuSel = { fg = c.sel_fg, bg = c.sel },
+    PmenuSbar = { bg = c.active },
+    PmenuThumb = { bg = c.line2 },
+    PmenuMatch = { fg = c.blue, bold = true },
+    WildMenu = { link = "PmenuSel" },
+    StatusLine = { fg = c.fg, bg = c.active },
+    StatusLineNC = { fg = c.muted, bg = c.hover },
+    WinBar = { link = "StatusLine" },
+    WinBarNC = { link = "StatusLineNC" },
+    TabLine = { fg = c.muted, bg = c.hover },
+    TabLineSel = { fg = c.bold, bg = c.bg, bold = true },
+    TabLineFill = { bg = c.hover },
+    -- Messages
+    ErrorMsg = { fg = c.red },
+    WarningMsg = { fg = c.yellow },
+    MoreMsg = { fg = c.green },
+    ModeMsg = { fg = c.fg, bold = true },
+    Question = { fg = c.green },
+    -- Syntax (same mapping as the Zed theme)
+    Comment = { fg = c.faint, italic = true },
+    Constant = { fg = c.yellow },
+    String = { fg = light and c.red or c.green },
+    Character = { link = "String" },
+    Number = { fg = light and c.blue or c.yellow },
+    Boolean = { link = "Number" },
+    Float = { link = "Number" },
+    Identifier = { fg = c.fg },
+    Function = light and { fg = c.fg, bold = true } or { fg = c.blue },
+    Statement = { fg = c.magenta },
+    Keyword = { fg = c.magenta },
+    Conditional = { link = "Keyword" },
+    Repeat = { link = "Keyword" },
+    Exception = { link = "Keyword" },
+    Label = { fg = c.red },
+    Operator = { fg = c.fg },
+    PreProc = { fg = c.magenta },
+    Include = { link = "PreProc" },
+    Type = { fg = light and c.blue or c.cyan },
+    StorageClass = { link = "Keyword" },
+    Structure = { link = "Type" },
+    Special = { fg = c.cyan },
+    SpecialChar = { fg = c.cyan },
+    Tag = { fg = light and c.blue or c.red },
+    Delimiter = { fg = c.fg },
+    Underlined = { fg = c.link, underline = true },
+    Error = { fg = c.red },
+    Todo = { fg = c.bg, bg = c.yellow, bold = true },
+    -- Treesitter
+    ["@variable"] = { fg = c.fg },
+    ["@variable.builtin"] = { fg = c.red },
+    ["@variable.member"] = { fg = c.fg },
+    ["@property"] = { fg = c.fg },
+    ["@constant.builtin"] = { link = "Number" },
+    ["@module"] = { fg = c.fg },
+    ["@function.builtin"] = { link = "Function" },
+    ["@constructor"] = { link = "Type" },
+    ["@attribute"] = { fg = c.attr },
+    ["@string.escape"] = { fg = c.cyan },
+    ["@string.regexp"] = { fg = c.cyan },
+    ["@string.special.url"] = { fg = c.link, underline = true },
+    ["@punctuation"] = { fg = c.fg },
+    ["@tag.attribute"] = { fg = c.attr },
+    ["@tag.delimiter"] = { fg = c.muted },
+    ["@markup.heading"] = { fg = c.bold, bold = true },
+    ["@markup.strong"] = { bold = true },
+    ["@markup.italic"] = { italic = true },
+    ["@markup.strikethrough"] = { strikethrough = true },
+    ["@markup.link"] = { fg = c.link },
+    ["@markup.link.url"] = { fg = c.link, underline = true },
+    ["@markup.raw"] = { link = "String" },
+    ["@markup.list"] = { fg = c.red },
+    ["@markup.quote"] = { fg = c.muted, italic = true },
+    ["@diff.plus"] = { fg = c.green },
+    ["@diff.minus"] = { fg = c.deleted },
+    ["@diff.delta"] = { fg = c.yellow },
+    -- LSP semantic tokens: let treesitter colors win for variables and properties.
+    ["@lsp.type.variable"] = {},
+    ["@lsp.type.property"] = {},
+    ["@lsp.type.parameter"] = { fg = c.fg },
+    ["@lsp.type.namespace"] = { link = "@module" },
+    ["@lsp.mod.deprecated"] = { strikethrough = true },
+    LspReferenceText = { bg = c.active },
+    LspReferenceRead = { bg = c.active },
+    LspReferenceWrite = { bg = c.line2 },
+    LspInlayHint = { fg = c.faint, italic = true },
+    -- Diagnostics
+    DiagnosticError = { fg = c.red },
+    DiagnosticWarn = { fg = c.yellow },
+    DiagnosticInfo = { fg = c.blue },
+    DiagnosticHint = { fg = c.cyan },
+    DiagnosticOk = { fg = c.green },
+    DiagnosticUnderlineError = { sp = c.red, undercurl = true },
+    DiagnosticUnderlineWarn = { sp = c.yellow, undercurl = true },
+    DiagnosticUnderlineInfo = { sp = c.blue, undercurl = true },
+    DiagnosticUnderlineHint = { sp = c.cyan, undercurl = true },
+    DiagnosticUnderlineOk = { sp = c.green, undercurl = true },
+    DiagnosticDeprecated = { sp = c.red, strikethrough = true },
+    DiagnosticUnnecessary = { fg = c.faint },
+    -- Diff
+    DiffAdd = { bg = blend(c.green, 0.15) },
+    DiffDelete = { bg = blend(c.deleted, 0.15) },
+    DiffChange = { bg = blend(c.yellow, 0.10) },
+    DiffText = { bg = blend(c.yellow, 0.25) },
+    Added = { fg = c.green },
+    Changed = { fg = c.yellow },
+    Removed = { fg = c.deleted },
+    diffAdded = { link = "Added" },
+    diffChanged = { link = "Changed" },
+    diffRemoved = { link = "Removed" },
+    -- Spell
+    SpellBad = { sp = c.red, undercurl = true },
+    SpellCap = { sp = c.blue, undercurl = true },
+    SpellLocal = { sp = c.cyan, undercurl = true },
+    SpellRare = { sp = c.magenta, undercurl = true },
+    -- mini.nvim
+    MiniCursorword = { bg = c.active },
+    MiniCursorwordCurrent = { bg = c.active },
+    MiniIndentscopeSymbol = { fg = c.line2 },
+    MiniDiffSignAdd = { fg = c.green },
+    MiniDiffSignChange = { fg = c.yellow },
+    MiniDiffSignDelete = { fg = c.deleted },
+    MiniDiffOverAdd = { link = "DiffAdd" },
+    MiniDiffOverChange = { link = "DiffText" },
+    MiniDiffOverContext = { link = "DiffChange" },
+    MiniDiffOverDelete = { link = "DiffDelete" },
+    MiniFilesBorder = { link = "FloatBorder" },
+    MiniFilesCursorLine = { bg = c.active },
+    MiniFilesDirectory = { link = "Directory" },
+    MiniFilesTitle = { fg = c.muted, bg = c.hover },
+    MiniFilesTitleFocused = { link = "FloatTitle" },
+    MiniPickBorder = { link = "FloatBorder" },
+    MiniPickMatchCurrent = { bg = c.active },
+    MiniPickMatchMarked = { bg = c.visual },
+    MiniPickMatchRanges = { fg = c.blue, bold = true },
+    MiniPickPrompt = { fg = c.bold, bg = c.hover },
+    MiniTablineCurrent = { fg = c.bold, bg = c.bg, bold = true },
+    MiniTablineVisible = { fg = c.fg, bg = c.hover },
+    MiniTablineHidden = { fg = c.muted, bg = c.hover },
+    MiniTablineModifiedCurrent = { fg = c.red, bg = c.bg, bold = true },
+    MiniTablineModifiedVisible = { fg = c.red, bg = c.hover },
+    MiniTablineModifiedHidden = { fg = c.red, bg = c.hover },
+    MiniTablineFill = { bg = c.hover },
+    MiniStatuslineModeNormal = { fg = c.bg, bg = c.fg, bold = true },
+    MiniStatuslineModeInsert = { fg = c.bg, bg = c.blue, bold = true },
+    MiniStatuslineModeVisual = { fg = c.bg, bg = c.magenta, bold = true },
+    MiniStatuslineModeReplace = { fg = c.bg, bg = c.red, bold = true },
+    MiniStatuslineModeCommand = { fg = c.bg, bg = c.yellow, bold = true },
+    MiniStatuslineModeOther = { fg = c.bg, bg = c.cyan, bold = true },
+    MiniStatuslineDevinfo = { fg = c.fg, bg = c.line2 },
+    MiniStatuslineFilename = { fg = c.muted, bg = c.active },
+    MiniStatuslineFileinfo = { fg = c.fg, bg = c.line2 },
+    MiniStatuslineInactive = { link = "StatusLineNC" },
+    MiniClueTitle = { link = "FloatTitle" },
+    MiniClueDescGroup = { fg = c.magenta },
+    MiniClueNextKey = { fg = c.blue, bold = true },
+    MiniStarterHeader = { fg = c.bold, bold = true },
+    MiniStarterSection = { fg = c.magenta, bold = true },
+    MiniStarterItemPrefix = { fg = c.blue, bold = true },
+    MiniStarterQuery = { fg = c.green, bold = true },
+    MiniNotifyBorder = { link = "FloatBorder" },
+    MiniHipatternsFixme = { fg = c.bg, bg = c.red, bold = true },
+    MiniHipatternsHack = { fg = c.bg, bg = c.yellow, bold = true },
+    MiniHipatternsTodo = { fg = c.bg, bg = c.blue, bold = true },
+    MiniHipatternsNote = { fg = c.bg, bg = c.cyan, bold = true },
+    -- diffview
+    DiffviewFilePanelTitle = { fg = c.bold, bold = true },
+    DiffviewFilePanelCounter = { fg = c.magenta },
+    DiffviewFolderName = { link = "Directory" },
+}
+
+for name, spec in pairs(groups) do
+    vim.api.nvim_set_hl(0, name, spec)
+end
+
+-- Follow 'background' changes (the terminal switching light/dark) while open.
+vim.api.nvim_create_autocmd("OptionSet", {
+    group = vim.api.nvim_create_augroup("iterm2-colors", { clear = true }),
+    pattern = "background",
+    callback = function()
+        if vim.g.colors_name == "iterm2" then vim.cmd.colorscheme("iterm2") end
+    end,
+})
