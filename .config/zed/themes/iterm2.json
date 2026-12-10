@@ -184,11 +184,11 @@
         ],
         "syntax": {
           "comment": {
-            "color": "#555555",
+            "color": "#888888",
             "font_style": "italic"
           },
           "comment.doc": {
-            "color": "#555555",
+            "color": "#888888",
             "font_style": "italic"
           },
           "keyword": {
@@ -228,10 +228,10 @@
             "color": "#bbbb00"
           },
           "function": {
-            "color": "#5555ff"
+            "color": "#55ffff"
           },
           "function.method": {
-            "color": "#5555ff"
+            "color": "#55ffff"
           },
           "constructor": {
             "color": "#00bbbb"

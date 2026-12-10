@@ -98,7 +98,7 @@ local groups = {
     ModeMsg = { fg = c.fg, bold = true },
     Question = { fg = c.green },
     -- Syntax (same mapping as the Zed theme)
-    Comment = { fg = light and c.muted or c.faint, italic = true },
+    Comment = { fg = c.muted, italic = true },
     Constant = { fg = c.yellow },
     String = { fg = light and c.red or c.green },
     Character = { link = "String" },
@@ -106,7 +106,7 @@ local groups = {
     Boolean = { link = "Number" },
     Float = { link = "Number" },
     Identifier = { fg = c.fg },
-    Function = light and { fg = c.fg, bold = true } or { fg = c.blue },
+    Function = light and { fg = c.fg, bold = true } or { fg = c.ansi[15] },
     Statement = { fg = c.magenta },
     Keyword = { fg = c.magenta },
     Conditional = { link = "Keyword" },
