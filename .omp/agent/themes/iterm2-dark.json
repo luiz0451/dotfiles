@@ -1,27 +1,27 @@
 {
-	"name": "seoul256-light",
+	"name": "iterm2-dark",
 	"vars": {
-		"bg": "#e1e1e1",
-		"bg1": "#d9d9d9",
-		"bg2": "#d1d0d1",
-		"bg3": "#c8c8c8",
-		"line": "#bfbfbf",
-		"fg": "#616161",
-		"mute": "#757575",
-		"dim": "#9e9e9e",
-		"green": "#719872",
-		"green2": "#719899",
-		"blue": "#0099bd",
-		"blue2": "#7299bc",
-		"cyan": "#007173",
-		"teal": "#009799",
-		"orange": "#be7572",
-		"yellow": "#9a7200",
-		"pink": "#e12672",
-		"red": "#bf2172",
-		"mauve": "#9a7599",
-		"tan": "#727100",
-		"num": "#9a7372"
+		"bg": "#000000",
+		"bg1": "#0a0a0a",
+		"bg2": "#333333",
+		"bg3": "#222222",
+		"line": "#333333",
+		"fg": "#bbbbbb",
+		"mute": "#888888",
+		"dim": "#666666",
+		"green": "#40d440",
+		"green2": "#339933",
+		"blue": "#5555ff",
+		"blue2": "#4040d4",
+		"cyan": "#40d4d4",
+		"teal": "#55ffff",
+		"orange": "#d4d440",
+		"yellow": "#ffff55",
+		"pink": "#ff5555",
+		"red": "#d44040",
+		"mauve": "#ff55ff",
+		"tan": "#cccccc",
+		"num": "#d440d4"
 	},
 	"colors": {
 		"accent": "orange",
@@ -35,6 +35,7 @@
 		"dim": "dim",
 		"text": "",
 		"thinkingText": "mute",
+
 		"selectedBg": "bg2",
 		"userMessageBg": "bg1",
 		"userMessageText": "",
@@ -42,23 +43,26 @@
 		"customMessageText": "",
 		"customMessageLabel": "mauve",
 		"toolPendingBg": "bg1",
-		"toolSuccessBg": "#d3dfd3",
-		"toolErrorBg": "#ecd6dc",
+		"toolSuccessBg": "#0a1a0a",
+		"toolErrorBg": "#1a0a0a",
 		"toolTitle": "",
 		"toolOutput": "mute",
+
 		"mdHeading": "orange",
 		"mdLink": "blue",
 		"mdLinkUrl": "mute",
-		"mdCode": "teal",
+		"mdCode": "cyan",
 		"mdCodeBlock": "tan",
 		"mdCodeBlockBorder": "line",
 		"mdQuote": "mute",
 		"mdQuoteBorder": "line",
 		"mdHr": "line",
 		"mdListBullet": "orange",
+
 		"toolDiffAdded": "green",
 		"toolDiffRemoved": "pink",
 		"toolDiffContext": "mute",
+
 		"syntaxComment": "green2",
 		"syntaxKeyword": "pink",
 		"syntaxFunction": "tan",
@@ -66,8 +70,9 @@
 		"syntaxString": "teal",
 		"syntaxNumber": "num",
 		"syntaxType": "yellow",
-		"syntaxOperator": "orange",
-		"syntaxPunctuation": "yellow",
+		"syntaxOperator": "fg",
+		"syntaxPunctuation": "mute",
+
 		"thinkingOff": "line",
 		"thinkingMinimal": "dim",
 		"thinkingLow": "blue2",
@@ -75,9 +80,11 @@
 		"thinkingHigh": "green",
 		"thinkingXhigh": "orange",
 		"thinkingMax": "pink",
+
 		"bashMode": "cyan",
 		"pythonMode": "yellow",
 		"btwMode": "orange",
+
 		"statusLineBg": "bg",
 		"statusLineSep": "line",
 		"statusLineModel": "mauve",
@@ -94,28 +101,14 @@
 		"statusLineSubagents": "mauve"
 	},
 	"export": {
-		"pageBg": "#e1e1e1",
-		"cardBg": "#d9d9d9",
-		"infoBg": "#d1d0d1"
+		"pageBg": "#000000",
+		"cardBg": "#0a0a0a",
+		"infoBg": "#333333"
 	},
 	"terminal": {
 		"ansi": [
-			"#4e4e4e",
-			"#bf2172",
-			"#5f875f",
-			"#875f00",
-			"#0087af",
-			"#875f87",
-			"#008787",
-			"#bcbcbc",
-			"#757575",
-			"#d7005f",
-			"#719872",
-			"#9a7200",
-			"#0099bd",
-			"#9a7599",
-			"#009799",
-			"#d0d0d0"
+			"#000000", "#d44040", "#40d440", "#d4d440", "#4040d4", "#d440d4", "#40d4d4", "#cccccc",
+			"#666666", "#ff5555", "#55ff55", "#ffff55", "#5555ff", "#ff55ff", "#55ffff", "#ffffff"
 		]
 	}
 }

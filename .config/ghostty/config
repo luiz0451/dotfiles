@@ -1,5 +1,5 @@
-# seoul256, following the system appearance (themes/ next to this file).
-theme = light:seoul256-light,dark:seoul256-darkest
+# One fixed dark theme (themes/ next to this file).
+theme = iterm2-dark
 
 font-family = "FiraMono Nerd Font Mono"
 

@@ -1,7 +1,6 @@
 vim.g.mapleader = " "
 
 vim.pack.add({
-    { src = "https://github.com/junegunn/seoul256.vim", name = "seoul256" },
     { src = "https://github.com/nvim-lua/plenary.nvim", name = "plenary" },
     { src = "https://github.com/kdheepak/lazygit.nvim", name = "lazygit" },
     { src = "https://github.com/sindrets/diffview.nvim", name = "diffview" },
@@ -13,56 +12,9 @@ vim.pack.add({
     { src = "https://github.com/3rd/image.nvim", name = "image" },
 }, { confirm = false })
 
--- seoul256, darkest variant (233); this range also selects the dark style.
-vim.g.seoul256_background = 233
--- seoul256.vim has no diagnostic/modern groups, and it sets Spell* in the GUI
--- branch only (has('gui_running') is 0 in Neovim), so those kept Neovim's own
--- pastel palette. Fill them from seoul256's colors, reusing its own choices
--- (Spell*, diffAdded/diffRemoved, WarningMsg 179) where it has one.
--- mini.diff/mini.clue/mini.icons/diffview link to these and follow along.
-vim.api.nvim_create_autocmd("ColorScheme", {
-    group = vim.api.nvim_create_augroup("seoul256-extras", { clear = true }),
-    pattern = "seoul256",
-    callback = function()
-        local c = { red = "#e17899", yellow = "#dfbc72", blue = "#98bede", teal = "#98bcbd", green = "#98bc99" }
-        local kinds = { Error = c.red, Warn = c.yellow, Info = c.blue, Hint = c.teal, Ok = c.green }
-        for kind, color in pairs(kinds) do
-            vim.api.nvim_set_hl(0, "Diagnostic" .. kind, { fg = color })
-            vim.api.nvim_set_hl(0, "DiagnosticUnderline" .. kind, { sp = color, underline = true })
-        end
-        local hl = {
-            DiagnosticDeprecated = { sp = c.red, strikethrough = true },
-            Added = { link = "diffAdded" },
-            Changed = { fg = c.yellow },
-            Removed = { link = "diffRemoved" },
-            CurSearch = { link = "IncSearch" },
-            QuickFixLine = { link = "Visual" },
-            WinBar = { link = "StatusLine" },
-            WinBarNC = { link = "StatusLineNC" },
-            SpellBad = { sp = "#e17899", undercurl = true },
-            SpellCap = { sp = "#98bede", undercurl = true },
-            SpellLocal = { sp = "#bce0ff", undercurl = true },
-            SpellRare = { sp = "#ffc0de", undercurl = true },
-            -- seoul256's CursorLine has the same bg as floats, so the current
-            -- item in mini.pick / mini.files was invisible; use the tmux menu gray.
-            MiniPickMatchCurrent = { bg = "#333233" },
-            MiniFilesCursorLine = { bg = "#333233" },
-            -- Buffer tabs in the tmux status bar's colors (seoul256's hidden
-            -- tabs were #333233 on #4b4b4b, unreadable); modified ones in red.
-            MiniTablineCurrent = { fg = "#e19972", bg = "#333233", bold = true },
-            MiniTablineVisible = { fg = "#bfbfbf", bg = "#171717" },
-            MiniTablineHidden = { fg = "#8a8a8a", bg = "#171717" },
-            MiniTablineModifiedCurrent = { fg = "#e17899", bg = "#333233", bold = true },
-            MiniTablineModifiedVisible = { fg = "#e17899", bg = "#171717" },
-            MiniTablineModifiedHidden = { fg = "#e17899", bg = "#171717" },
-            MiniTablineFill = { bg = "#171717" },
-        }
-        for name, spec in pairs(hl) do
-            vim.api.nvim_set_hl(0, name, spec)
-        end
-    end,
-})
-vim.cmd.colorscheme("seoul256")
+-- Colors come from the terminal's 16 ANSI colors (iterm2-dark), so Neovim
+-- matches Rex, Zed and omp without a colorscheme of its own.
+vim.o.termguicolors = false
 
 -- Options ---------------------------------------------------------------------
 

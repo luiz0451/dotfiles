@@ -35,10 +35,6 @@
     "plenary": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
-    },
-    "seoul256": {
-      "rev": "0357ff3e44faab66c98bc98dfc89c834e37012da",
-      "src": "https://github.com/junegunn/seoul256.vim"
     }
   }
 }
