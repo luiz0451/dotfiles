@@ -5,7 +5,7 @@
   "ui_font_family": ".SystemUIFont",
   "buffer_font_size": 15,
   "buffer_font_family": "Monaco",
-  "theme": "Black",
+  "theme": "Seoul256 Dark 233",
   "autosave": "on_focus_change",
   "load_direnv": "shell_hook",
   "terminal": {
