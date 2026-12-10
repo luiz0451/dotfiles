@@ -1,4 +1,4 @@
-# Login shells (Ghostty and every tmux pane): PATH and fpath, set once.
+# Login shells: PATH and fpath, set once.
 typeset -U path fpath
 
 # Homebrew (macOS only): PATH, MANPATH, INFOPATH and its zsh completions on fpath.

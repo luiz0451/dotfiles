@@ -135,7 +135,7 @@ clone() {
 }
 
 # up: update what lives outside the dotfiles, one step after another. macOS:
-# Homebrew and tmux plugins; Debian: ~/install-debian.sh (user-space tools).
+# Homebrew; Debian: ~/install-debian.sh (user-space tools).
 # Both: Oh My Zsh, fzf-tab, Neovim plugins and treesitter parsers.
 # Lists the Neovim plugin changes at the end and which steps failed, if any.
 up() {
@@ -146,8 +146,6 @@ up() {
   if [[ $OSTYPE == darwin* ]]; then
     print -P '%B==> Homebrew%b'
     { brew update && brew upgrade } || failed+=(brew)
-    print -P '\n%B==> tmux plugins%b'
-    /opt/homebrew/opt/tpm/share/tpm/bin/update_plugins all || failed+=(tmux)
   elif [[ -x ~/install-debian.sh ]]; then
     print -P '%B==> Tools (~/install-debian.sh)%b'
     ~/install-debian.sh || failed+=(tools)

@@ -55,8 +55,6 @@ install_packages() {
   brewfile="$(mktemp -t dotfiles-brewfile.XXXXXX)"
   cat >"$brewfile" <<'EOF'
 # shell
-brew "tmux"
-brew "tpm"
 brew "starship"
 brew "eza"
 brew "fzf"
@@ -174,13 +172,6 @@ install_zsh_plugins() {
   fi
 }
 
-install_tmux_plugins() {
-  log "tmux plugins (tpm)"
-  # tpm comes from the Brewfile; it reads the @plugin lines from ~/.tmux.conf
-  # and clones them into ~/.tmux/plugins. No tmux server needed.
-  "$("$BREW" --prefix)/opt/tpm/share/tpm/bin/install_plugins" </dev/null
-}
-
 bootstrap_neovim() {
   log "Neovim plugins and treesitter parsers"
   # init.lua installs the plugins on first start; then build every parser.
@@ -195,7 +186,6 @@ main() {
   install_packages
   install_dotfiles
   install_zsh_plugins
-  install_tmux_plugins
   bootstrap_neovim
   log "Done. Open a new terminal, or run: exec zsh"
 }
