@@ -94,18 +94,6 @@ EOF
   "$BREW" bundle --no-upgrade --file="$brewfile" </dev/null
   rm -f -- "$brewfile"
 
-  if [[ -d /Applications/Ghostty.app ]]; then
-    printf '  Ghostty already installed\n'
-  else
-    "$BREW" install --cask ghostty </dev/null
-  fi
-
-  # A hand-installed copy in ~/Library/Fonts makes the cask fail; skip then.
-  if compgen -G "$HOME/Library/Fonts/FiraMonoNerdFont-*" >/dev/null; then
-    printf '  FiraMono Nerd Font already installed\n'
-  else
-    "$BREW" install --cask font-fira-mono-nerd-font </dev/null
-  fi
 }
 
 # True when $target already has exactly the content the repo has at HEAD.

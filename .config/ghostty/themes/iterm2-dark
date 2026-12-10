@@ -1,5 +1,5 @@
 # iTerm2 Dark: same colors as Zed's "iTerm2 Default Dark". Source of truth for
-# every terminal palette (Ghostty, Rex, omp, Neovim via ANSI).
+# every terminal palette: Rex imports this file; omp and Neovim follow it.
 background = #000000
 foreground = #bbbbbb
 cursor-color = #bbbbbb
