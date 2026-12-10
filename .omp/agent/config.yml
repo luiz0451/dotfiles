@@ -1,7 +1,5 @@
-tui:
-  vimMode: true
 composer:
-  shape: band
+  shape: claude
   tokenRate: false
 setupVersion: 3
 update:
@@ -11,7 +9,6 @@ statusLine:
   separator: ascii
   preset: custom
   leftSegments:
-    - vim
     - model
     - mode
     - path
@@ -35,3 +32,7 @@ dev:
   autoqaConsent: granted
 claudeResets:
   autoRedeem5h: "no"
+colorBlindMode: false
+tui:
+  vimMode: true
+  vimYankToClipboard: true
