@@ -71,8 +71,9 @@ zstyle ':vcs_info:git:*' formats ' %F{8}%b%f%F{13}%u%c%f'
 zstyle ':vcs_info:git:*' actionformats ' %F{8}%b (%a)%f%F{13}%u%c%f'
 precmd_functions+=(vcs_info)
 setopt PROMPT_SUBST
-PROMPT='${SSH_CONNECTION:+%F{8}%n@%m%f }%F{12}%~%f${vcs_info_msg_0_}
+PROMPT='%F{12}%~%f${vcs_info_msg_0_}
 %(?.%F{13}.%F{9})>%f '
+[[ -n $SSH_CONNECTION ]] && PROMPT="%F{8}%n@%m%f $PROMPT"
 
 # 8. Command feedback (highlighting must load last). Homebrew on macOS,
 # /usr/share on Debian.
