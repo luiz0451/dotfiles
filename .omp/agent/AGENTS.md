@@ -1,1 +1,0 @@
-/Users/luizgustavo/.claude/CLAUDE.md

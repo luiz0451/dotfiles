@@ -1,0 +1,6 @@
+# Debian server additions, sourced last by ~/.zshrc (server branch only).
+
+# The dotfiles clone here is ~/.dotfiles.git.
+alias dots='git --git-dir="$HOME/.dotfiles.git" --work-tree="$HOME"'
+
+(( $+commands[docker] )) && source <(docker completion zsh)
