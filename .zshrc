@@ -13,27 +13,22 @@ export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always {}'"
 
 # 2. Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""                                # prompt comes from starship
+ZSH_THEME=""                                # prompt is set in section 7
 zstyle ':omz:update' mode disabled          # update by hand: omz update
 ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-$ZSH_VERSION"
 [[ -d ${ZSH_COMPDUMP:h} ]] || mkdir -p ${ZSH_COMPDUMP:h}
 ZOXIDE_CMD_OVERRIDE=cd                      # zoxide takes over cd: `cd blog` jumps, `cdi` picks
 
 plugins=(
-  git
-  vi-mode
   history-substring-search
-  sudo                  # Esc Esc: prefix the line with sudo
-  extract               # x <archive>
   direnv                # per-directory .envrc
   zoxide                # cd <dir|keyword>, cdi
-  fzf                   # keep last: Ctrl-T / Alt-C override vi-mode's (Ctrl-R goes to atuin below)
+  fzf                   # Ctrl-R history, Ctrl-T files, Alt-C directories
 )
 
 source "$ZSH/oh-my-zsh.sh"
 
 # 3. Shell behaviour
-KEYTIMEOUT=1                                # vi-mode: Esc takes effect after 10ms, not 400ms
 setopt AUTO_CD                              # `dir` == `cd dir`
 setopt INTERACTIVE_COMMENTS                 # allow # comments at the prompt
 setopt NO_BEEP
@@ -52,7 +47,7 @@ setopt HIST_SAVE_NO_DUPS
 setopt HIST_VERIFY                          # !! expands in the buffer, no blind run
 
 # 5. Completion
-zstyle ':completion:*' menu no              # fzf-tab draws the menu
+zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' 'r:|[._-]=* r:|=*'
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
@@ -61,24 +56,23 @@ zstyle ':completion:*' group-name ''
 zstyle ':completion:*:descriptions' format '-- %d --'
 zstyle ':completion:*:warnings' format 'no matches for: %d'
 
-# fzf-tab: fzf-powered Tab menu. After compinit, before the plugins that wrap
-# widgets (autosuggestions, highlighting).
-[[ -r $ZSH/custom/plugins/fzf-tab/fzf-tab.plugin.zsh ]] && source $ZSH/custom/plugins/fzf-tab/fzf-tab.plugin.zsh
-zstyle ':fzf-tab:*' switch-group '<' '>'
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --tree --level=2 --color=always $realpath'
-
-# 6. Keys: Up/Down (and k/j in vi command mode) search history for what is typed.
-for _k in '^[[A' '^[OA'; do bindkey $_k history-substring-search-up;   bindkey -M viins $_k history-substring-search-up;   done
-for _k in '^[[B' '^[OB'; do bindkey $_k history-substring-search-down; bindkey -M viins $_k history-substring-search-down; done
+# 6. Keys: Up/Down search history for what is typed.
+for _k in '^[[A' '^[OA'; do bindkey $_k history-substring-search-up; done
+for _k in '^[[B' '^[OB'; do bindkey $_k history-substring-search-down; done
 unset _k
-bindkey -M vicmd 'k' history-substring-search-up
-bindkey -M vicmd 'j' history-substring-search-down
 
-# 7. Prompt (~/.config/starship.toml)
-eval "$(starship init zsh)"
-
-# Atuin: searchable history on Ctrl-R. Up-arrow stays with history-substring-search.
-eval "$(atuin init zsh --disable-up-arrow)"
+# 7. Prompt: user@host over SSH, folder, git branch with * (unstaged) and + (staged).
+autoload -Uz vcs_info
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:*' check-for-changes true
+zstyle ':vcs_info:*' unstagedstr '*'
+zstyle ':vcs_info:*' stagedstr '+'
+zstyle ':vcs_info:git:*' formats ' %F{8}%b%f%F{13}%u%c%f'
+zstyle ':vcs_info:git:*' actionformats ' %F{8}%b (%a)%f%F{13}%u%c%f'
+precmd_functions+=(vcs_info)
+setopt PROMPT_SUBST
+PROMPT='${SSH_CONNECTION:+%F{8}%n@%m%f }%F{12}%~%f${vcs_info_msg_0_}
+%(?.%F{13}.%F{9})>%f '
 
 # 8. Command feedback (highlighting must load last). Homebrew on macOS,
 # /usr/share on Debian.
@@ -136,7 +130,7 @@ clone() {
 
 # up: update what lives outside the dotfiles, one step after another. macOS:
 # Homebrew; Debian: ~/install-debian.sh (user-space tools).
-# Both: Oh My Zsh, fzf-tab, Neovim plugins and treesitter parsers.
+# Both: Oh My Zsh, Neovim plugins and treesitter parsers.
 # Lists the Neovim plugin changes at the end and which steps failed, if any.
 up() {
   local -a failed
@@ -152,8 +146,6 @@ up() {
   fi
   print -P '\n%B==> Oh My Zsh%b'
   "$ZSH/tools/upgrade.sh" || failed+=(oh-my-zsh)
-  print -P '\n%B==> fzf-tab%b'
-  git -C "$ZSH/custom/plugins/fzf-tab" pull --ff-only || failed+=(fzf-tab)
   print -P '\n%B==> Neovim plugins and parsers%b'
   nvim --headless '+lua vim.pack.update(nil, { force = true })' \
     "+lua require('nvim-treesitter').update():wait(300000)" +qa || failed+=(nvim)

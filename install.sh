@@ -55,14 +55,12 @@ install_packages() {
   brewfile="$(mktemp -t dotfiles-brewfile.XXXXXX)"
   cat >"$brewfile" <<'EOF'
 # shell
-brew "starship"
 brew "eza"
 brew "fzf"
 brew "zoxide"
 brew "fd"
 brew "ripgrep"
 brew "bat"
-brew "atuin"
 brew "direnv"
 brew "git-delta"
 brew "zsh-autosuggestions"
@@ -156,19 +154,12 @@ install_dotfiles() {
 }
 
 install_zsh_plugins() {
-  log "Oh My Zsh and fzf-tab"
+  log "Oh My Zsh"
   if [[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
     printf '  Oh My Zsh already installed\n'
   else
     [[ ! -e "$HOME/.oh-my-zsh" ]] || die "$HOME/.oh-my-zsh exists but is not Oh My Zsh"
     git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
-  fi
-
-  local fzf_tab="$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
-  if [[ -d "$fzf_tab" ]]; then
-    printf '  fzf-tab already installed\n'
-  else
-    git clone --depth=1 https://github.com/Aloxaf/fzf-tab "$fzf_tab"
   fi
 }
 
