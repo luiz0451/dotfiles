@@ -55,6 +55,7 @@ install_packages() {
   brewfile="$(mktemp -t dotfiles-brewfile.XXXXXX)"
   cat >"$brewfile" <<'EOF'
 # shell
+brew "fish"
 brew "eza"
 brew "fzf"
 brew "zoxide"
@@ -151,6 +152,14 @@ install_zsh_plugins() {
   fi
 }
 
+set_login_shell() {
+  log "Login shell: fish"
+  local fish_path
+  fish_path="$(command -v fish)"
+  grep -qx "$fish_path" /etc/shells || echo "$fish_path" | sudo tee -a /etc/shells >/dev/null
+  [[ "${SHELL:-}" == "$fish_path" ]] || chsh -s "$fish_path" </dev/tty
+}
+
 bootstrap_neovim() {
   log "Neovim plugins and treesitter parsers"
   # init.lua installs the plugins on first start; then build every parser.
@@ -166,7 +175,8 @@ main() {
   install_dotfiles
   install_zsh_plugins
   bootstrap_neovim
-  log "Done. Open a new terminal, or run: exec zsh"
+  set_login_shell
+  log "Done. Open a new terminal, or run: exec fish"
 }
 
 main "$@"
