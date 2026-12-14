@@ -1,5 +1,5 @@
 composer:
-  shape: claude
+  shape: band
   tokenRate: false
 setupVersion: 3
 update:
@@ -23,7 +23,7 @@ statusLine:
   showHookStatus: false
 theme:
   dark: black
-  light: black
+  light: light
 modelRoles:
   default: anthropic/claude-opus-5-5:medium
   smol: anthropic/claude-haiku-5-5:medium
